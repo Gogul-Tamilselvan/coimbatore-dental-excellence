@@ -5,17 +5,12 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * Coimbatore Dental Foundation — design tokens.
+ * Palette derived from the brand logo (navy + sky blue).
+ * All color values use oklch equivalents of:
+ *   #13284B primary  #4AA9E3 secondary  #72C7F5 accent
+ *   #0D1D36 dark     #F8FBFE background #E6EDF5 border
+ *   #1B2430 text     #64748B muted
  */
 
 @theme inline {
@@ -26,6 +21,8 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -59,42 +56,65 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-deep: var(--brand-navy-deep);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-sky-soft: var(--brand-sky-soft);
+  --color-brand-mist: var(--brand-mist);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 1.5rem;
+  /* brand palette */
+  --brand-navy: oklch(0.264 0.061 260);         /* #13284B */
+  --brand-navy-deep: oklch(0.207 0.056 262);    /* #0D1D36 */
+  --brand-sky: oklch(0.702 0.126 240);          /* #4AA9E3 */
+  --brand-sky-soft: oklch(0.807 0.093 236);     /* #72C7F5 */
+  --brand-mist: oklch(0.973 0.011 240);         /* #F8FBFE */
+  --ink: oklch(0.235 0.024 254);                /* #1B2430 */
+  --ink-muted: oklch(0.554 0.038 251);          /* #64748B */
+  /* shadcn semantic mapping */
+  --background: var(--brand-mist);
+  --foreground: var(--ink);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: var(--ink);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand-navy);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--brand-sky);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.964 0.011 240);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--brand-sky-soft);
+  --accent-foreground: var(--brand-navy);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.928 0.014 240);             /* #E6EDF5 */
+  --input: oklch(0.928 0.014 240);
+  --ring: var(--brand-sky);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand-navy);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--brand-sky-soft);
+  --sidebar-accent-foreground: var(--brand-navy);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--brand-sky);
+  /* atmosphere */
+  --gradient-sky: linear-gradient(135deg, oklch(0.807 0.093 236) 0%, oklch(0.702 0.126 240) 100%);
+  --gradient-navy: linear-gradient(140deg, oklch(0.207 0.056 262) 0%, oklch(0.264 0.061 260) 55%, oklch(0.35 0.09 252) 100%);
+  --gradient-glow: radial-gradient(60% 60% at 50% 40%, oklch(0.807 0.093 236 / 0.35), transparent 70%);
+  --shadow-soft: 0 4px 24px -12px oklch(0.264 0.061 260 / 0.18);
+  --shadow-lift: 0 30px 60px -30px oklch(0.264 0.061 260 / 0.35);
+  --shadow-glow: 0 20px 50px -25px oklch(0.702 0.126 240 / 0.55);
 }
 
 .dark {
@@ -140,5 +160,72 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--brand-sky) 35%, transparent);
+    color: var(--brand-navy-deep);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--brand-navy-deep);
+    font-weight: 700;
+  }
+}
+
+@utility container-wide {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  @media (min-width: 768px) { padding-inline: 2.5rem; }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand-sky);
+}
+
+@utility card-lift {
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 400ms ease;
+}
+
+/* reveal-on-scroll */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html { scroll-behavior: auto; }
 }
