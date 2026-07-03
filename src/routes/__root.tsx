@@ -77,21 +77,41 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Coimbatore Dental Foundation — Trusted Dental Clinic in Coimbatore" },
+      {
+        name: "description",
+        content:
+          "A trusted dental clinic in Coimbatore with 30+ years of excellence — Invisalign, same-day dental implants, digital dentistry and family care by the Dental Couple.",
+      },
+      { name: "author", content: "Coimbatore Dental Foundation" },
+      { property: "og:title", content: "Coimbatore Dental Foundation — Trusted Dental Clinic in Coimbatore" },
+      {
+        property: "og:description",
+        content:
+          "Three decades of trusted dental excellence in Coimbatore — Invisalign, same-day implants, cosmetic and family dentistry.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@CoimbatoreDental" },
+      { name: "theme-color", content: "#13284B" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "canonical", href: "/" },
     ],
   }),
   shellComponent: RootShell,
